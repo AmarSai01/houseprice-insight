@@ -1,0 +1,28 @@
+name: Refresh profile cards
+
+# After each push to main, asks the AmarSai01/AmarSai01 profile repo to redraw its cards.
+# Needs the PROFILE_TOKEN secret in this repo (Actions: read and write on AmarSai01/AmarSai01).
+# Without that secret it does nothing.
+
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Ask the profile repo to update its cards
+        env:
+          GH_TOKEN: ${{ secrets.PROFILE_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "PROFILE_TOKEN is not set in this repo, skipping."
+            exit 0
+          fi
+          # Give GitHub a minute to count the new commit before the cards read the numbers.
+          sleep 60
+          gh workflow run update-profile.yml -R AmarSai01/AmarSai01
