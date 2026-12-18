@@ -597,6 +597,12 @@ const LandingPage = () => {
         <div className="ai-shell ai-footer-inner">
           <p>HousePrice Insight</p>
           <p>Bengaluru property valuation and market intelligence.</p>
+          <p>
+            Built by{' '}
+            <a className="ai-footer-credit" href="https://amarsai.me" target="_blank" rel="author noopener">
+              Amareshwar Thuraka
+            </a>
+          </p>
         </div>
       </footer>
     </div>

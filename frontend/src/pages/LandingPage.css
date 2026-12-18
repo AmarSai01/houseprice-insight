@@ -961,6 +961,17 @@ a.ai-btn--final:hover {
   margin: 0;
 }
 
+.ai-footer .ai-footer-credit {
+  color: color-mix(in srgb, var(--ai-on) 85%, transparent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ai-footer .ai-footer-credit:hover,
+.ai-footer .ai-footer-credit:focus-visible {
+  color: var(--ai-on);
+}
+
 /* ——— REDUCED MOTION ——— */
 @media (prefers-reduced-motion: reduce) {
   .ai-home {
